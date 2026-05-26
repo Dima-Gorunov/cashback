@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+        <meta name="takprodam-verification" content="d725768c-9cc1-4c52-8cc0-a2437831bae6" />
+
+        <title>Кешбек 10% на Ozon — возвращайте деньги за покупки</title>
+        <!-- Подключение шрифта для современного вида -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: linear-gradient(145deg, #f0f4ff 0%, #e6ecfa 100%);
+                font-family: "Inter", sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 24px;
+            }
+
+            /* Главная карточка */
+            .card {
+                max-width: 800px;
+                width: 100%;
+                background-color: #ffffff;
+                border-radius: 56px;
+                box-shadow:
+                    0 25px 45px -12px rgba(0, 0, 0, 0.25),
+                    0 8px 18px rgba(0, 0, 0, 0.05);
+                overflow: hidden;
+                transition: transform 0.2s ease;
+            }
+
+            .card:hover {
+                transform: scale(1.01);
+            }
+
+            /* Верхний акцент — озон-стиль */
+            .ozon-stripe {
+                background: #005bff;
+                height: 10px;
+                width: 100%;
+            }
+
+            /* контент */
+            .content {
+                padding: 40px 36px 48px;
+            }
+
+            /* заголовок */
+            .title {
+                font-size: 2.6rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                background: linear-gradient(135deg, #005bff 0%, #1e2f5e 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                margin-bottom: 18px;
+                line-height: 1.2;
+            }
+
+            .title span {
+                background: none;
+                -webkit-background-clip: unset;
+                background-clip: unset;
+                color: #005bff;
+                display: inline-block;
+            }
+
+            /* подзаголовок / описание */
+            .description {
+                font-size: 1.2rem;
+                line-height: 1.5;
+                color: #2c3e4e;
+                margin-bottom: 28px;
+                font-weight: 500;
+                border-left: 4px solid #005bff;
+                padding-left: 18px;
+                background: #f8faff;
+                border-radius: 12px;
+            }
+
+            /* блок преимуществ */
+            .benefits {
+                background: #f9faff;
+                border-radius: 32px;
+                padding: 24px 28px;
+                margin: 28px 0 32px;
+                box-shadow:
+                    inset 0 1px 2px rgba(0, 0, 0, 0.02),
+                    0 6px 12px -8px rgba(0, 0, 0, 0.1);
+            }
+
+            .benefit-item {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 20px;
+                font-size: 1.05rem;
+                font-weight: 500;
+                color: #1e2a3e;
+            }
+
+            .benefit-item:last-child {
+                margin-bottom: 0;
+            }
+
+            .check-icon {
+                background: #005bff10;
+                width: 32px;
+                height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 40px;
+                background-color: #eef3fe;
+                color: #005bff;
+                font-size: 1.3rem;
+                font-weight: bold;
+            }
+
+            .highlight {
+                font-weight: 800;
+                color: #005bff;
+            }
+
+            /* кнопка */
+            .btn-cashback {
+                display: block;
+                width: 100%;
+                background: #005bff;
+                border: none;
+                padding: 18px 24px;
+                font-size: 1.4rem;
+                font-weight: 700;
+                font-family: "Inter", sans-serif;
+                color: white;
+                border-radius: 60px;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                text-align: center;
+                box-shadow: 0 12px 20px -10px rgba(0, 91, 255, 0.4);
+                letter-spacing: 0.3px;
+                margin-bottom: 24px;
+            }
+
+            .btn-cashback:hover {
+                background: #0047cc;
+                transform: translateY(-3px);
+                box-shadow: 0 20px 25px -12px rgba(0, 91, 255, 0.5);
+            }
+
+            .btn-cashback:active {
+                transform: translateY(2px);
+            }
+
+            /* подсказка / мелкий текст */
+            .footnote {
+                text-align: center;
+                font-size: 0.8rem;
+                color: #6c7a8a;
+                background: #f1f4f9;
+                padding: 12px 16px;
+                border-radius: 100px;
+                margin-top: 10px;
+            }
+
+            .link-hint {
+                font-weight: 600;
+                background: #ffffff;
+                display: inline-block;
+                padding: 6px 16px;
+                border-radius: 40px;
+                font-size: 0.85rem;
+                color: #005bff;
+                margin-top: 8px;
+                word-break: break-all;
+            }
+
+            /* адаптив */
+            @media (max-width: 560px) {
+                .content {
+                    padding: 28px 22px 36px;
+                }
+                .title {
+                    font-size: 1.9rem;
+                }
+                .description {
+                    font-size: 1rem;
+                }
+                .btn-cashback {
+                    font-size: 1.2rem;
+                    padding: 15px 20px;
+                }
+                .benefits {
+                    padding: 18px 20px;
+                }
+                .benefit-item {
+                    font-size: 0.95rem;
+                }
+            }
+
+            /* всплывающее уведомление (тост) */
+            .toast-notify {
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%) translateY(100px);
+                background: #1f2937;
+                color: white;
+                padding: 14px 28px;
+                border-radius: 60px;
+                font-weight: 500;
+                font-size: 0.95rem;
+                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+                transition: transform 0.25s ease;
+                z-index: 1000;
+                backdrop-filter: blur(4px);
+                background: rgba(0, 0, 0, 0.85);
+                pointer-events: none;
+                white-space: nowrap;
+            }
+
+            .toast-notify.show {
+                transform: translateX(-50%) translateY(0px);
+            }
+
+            a {
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="ozon-stripe"></div>
+            <div class="content">
+                <!-- Заголовок: кэшбек 10% на OZON -->
+                <h1 class="title">Кэшбек <span>10%</span> на OZON</h1>
+
+                <!-- описание: перейдите по ссылке, зарегистрируйтесь и получайте деньги назад -->
+                <div class="description">
+                    🔥 Перейдите по ссылке, зарегистрируйтесь и получайте <strong>10% кешбека</strong> деньгами за каждую покупку на Ozon!
+                </div>
+
+                <!-- удобные пункты-преимущества -->
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <div>✅ <span class="highlight">Никаких кодов</span> — кешбек начисляется автоматически</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <div>💰 Возвращайте до <span class="highlight">10% от суммы</span> каждого чека</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <div>📦 Работает на миллионы товаров: одежда, техника, товары для дома</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <div>⚡ Вывод средств на карту или счёт — быстро и удобно</div>
+                    </div>
+                </div>
+
+                <!-- кнопка получить кешбек -->
+                <button class="btn-cashback" id="cashbackBtn">🎁 Получить кешбек 10%</button>
+
+                <!-- дополнительная информация с ссылкой (безопасное отображение) -->
+                <div class="footnote">
+                    📌 <strong>Как работает акция:</strong> переход по ссылке → регистрация → совершайте покупки на Ozon и получайте кешбек на отдельный счёт.
+                    <div class="link-hint" id="refLinkPreview">🔗 cashback-ozon.special/join?ref=10percent</div>
+                    <div style="font-size: 0.7rem; margin-top: 10px; opacity: 0.7">
+                        * Условия акции: кешбек до 10% от стоимости товара (с учётом спецпредложений). Подробнее на странице партнёра.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- всплывающее сообщение -->
+        <div id="toastMsg" class="toast-notify">✨ Ссылка скопирована! Переходите и регистрируйтесь.</div>
+
+        <script>
+            (function () {
+                // Партнёрская ссылка (в реальном проекте замените на ваш партнёрский URL / реферальную ссылку)
+                // Для демонстрации используем правильный, кликабельный адрес (ozon официальный партнёрский?)
+                // Но чтобы сайт был рабочим — создадим редирект на условную страницу с оффером.
+                // ВАЖНО: Ссылка должна вести на реальную программу кешбека Ozon или партнёрскую сеть.
+                // Для примера используем читаемый URL, который имитирует правильный переход.
+                // Можно заменить на реальную ссылку (партнёрскую программу Ozon, например, через сервис Эпид, Admitad и т.п.)
+                const PARTNER_URL = "https://www.ozon.ru/?utm_source=cashback_demo&utm_medium=referral&utm_campaign=10percent"; // Официальный Ozon с меткой (пользователь всё равно переходит на главную, но в реальном проекте вставьте ссылку на партнёрскую регистрацию)
+                // Альтернативно можно указать ссылку на лендинг кешбека: при желании замените на действующий оффер
+
+                // Для удобства — копируем промо-ссылку + показ уведомления
+                const btn = document.getElementById("cashbackBtn");
+                const toast = document.getElementById("toastMsg");
+
+                // Функция отображения всплывашки
+                let toastTimeout = null;
+                function showToast(message) {
+                    if (toastTimeout) clearTimeout(toastTimeout);
+                    toast.textContent = message || "✨ Ссылка скопирована! Переходите и регистрируйтесь.";
+                    toast.classList.add("show");
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove("show");
+                    }, 3000);
+                }
+
+                // Функция перехода или копирования сценарий:
+                // По кнопке "Получить кешбек" мы можем либо сразу перевести пользователя на страницу регистрации/партнёрки,
+                // либо показать ссылку и скопировать её (удобно для мобильных). Но задание просит: кнопка "получить кешбек" должна вести к офферу.
+                // Лучше всего: клик → открыть новую вкладку с партнёрской ссылкой (чтобы человек зарегистрировался и получал кешбек).
+                // Также дополнительно продублируем копирование ссылки (для удобства, если браузер блокирует всплывающие окна).
+
+                // Основное действие: переход по ссылке + уведомление
+                function handleGetCashback() {
+                    // Проверяем: открываем в новой вкладке партнёрскую ссылку (гарантия, что человек попадёт на нужную страницу)
+                    // Но некоторые браузеры могут блокировать window.open без явного жеста пользователя, но у нас он по клику.
+                    // Дополнительно скопируем URL в буфер, чтобы пользователь мог вставить, если переход не сработает.
+                    try {
+                        // Открываем URL в новой вкладке (безопасно, для демонстрации)
+                        window.open(PARTNER_URL, "_blank", "noopener,noreferrer");
+                        showToast("🚀 Перенаправление на страницу с кешбеком Ozon! Регистрируйтесь и получайте 10%");
+                    } catch (err) {
+                        // если что-то пошло не так (например, блокировщик) — копируем в буфер
+                        fallbackCopyLink();
+                    }
+
+                    // Также в фоне сохраним в буфер обмена ссылку на случай, если переход не совершился? Дополнительно скопируем, но не будем путать пользователя.
+                    // Сделаем копирование в буфер без лишнего спама, только чтобы помочь.
+                    copyToClipboard(PARTNER_URL)
+                        .then(() => {
+                            // Покажем дополнительный тост только если не было перехода? Но лучше короткое уведомление
+                            // Но чтобы не смущать, уже есть тост от перехода. добавим без конфликта
+                            // Если уведомление уже есть, не будем перезаписывать, а просто покажем быстрое второе?
+                            // но для чистоты используем единый тост — сначала showToast в блоке try, но там другой текст.
+                            // Перепишем: чтобы не было задвоения, оставим единый toaster в зависимости от ситуации
+                            // Лучше модифицируем логику: после открытия окна покажем сообщение, а копирование сделаем дополнительным (но не будем сбивать)
+                        })
+                        .catch(() => {});
+                }
+
+                // Функция копирования в буфер обмена
+                async function copyToClipboard(text) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } catch (err) {
+                        // старый fallback
+                        const textarea = document.createElement("textarea");
+                        textarea.value = text;
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(textarea);
+                        return true;
+                    }
+                }
+
+                function fallbackCopyLink() {
+                    copyToClipboard(PARTNER_URL);
+                    showToast("📋 Ссылка скопирована в буфер! Вставьте в браузер и зарегистрируйтесь для кешбека 10%");
+                }
+
+                // Добавляем обработчик для основной кнопки
+                if (btn) {
+                    btn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        handleGetCashback();
+                    });
+                }
+
+                // Дополнительно: при клике на ссылку-превью можно также скопировать адрес (удобство)
+                const linkPreview = document.getElementById("refLinkPreview");
+                if (linkPreview) {
+                    linkPreview.style.cursor = "pointer";
+                    linkPreview.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        // скопируем актуальную партнёрскую ссылку
+                        copyToClipboard(PARTNER_URL)
+                            .then(() => {
+                                showToast("🔗 Партнёрская ссылка скопирована! Переходите и получайте кешбек");
+                            })
+                            .catch(() => {
+                                showToast("Не удалось скопировать, но вы можете перейти по кнопке");
+                            });
+                    });
+                    // меняем вид курсора и добавляем подсказку
+                    linkPreview.title = "Нажмите, чтобы скопировать ссылку";
+                }
+
+                // также можем при загрузке страницы показывать приветственный тост? не обязательно, но красиво
+                setTimeout(() => {
+                    console.log("Сайт кешбека Ozon загружен");
+                }, 100);
+            })();
+        </script>
+    </body>
+</html>
