@@ -4,402 +4,609 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
         <meta name="takprodam-verification" content="d725768c-9cc1-4c52-8cc0-a2437831bae6" />
-
-        <title>Кешбек 10% на Ozon — возвращайте деньги за покупки</title>
-        <!-- Подключение шрифта для современного вида -->
+        <title>Кешбек 10% на market_name — верните деньги за покупки</title>
+        <!-- Современный шрифт Inter -->
         <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
         <style>
             * {
                 margin: 0;
                 padding: 0;
                 box-sizing: border-box;
+                user-select: none; /* легкий эффект "игровой" атмосферы, текст копировать можно */
             }
 
             body {
-                background: linear-gradient(145deg, #f0f4ff 0%, #e6ecfa 100%);
-                font-family: "Inter", sans-serif;
+                background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+                min-height: 100vh;
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                min-height: 100vh;
-                padding: 24px;
+                font-family: "Inter", sans-serif;
+                padding: 20px;
             }
 
-            /* Главная карточка */
-            .card {
-                max-width: 800px;
+            /* Карточка игры / основного контента */
+            .game-container {
+                max-width: 700px;
                 width: 100%;
-                background-color: #ffffff;
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(2px);
                 border-radius: 56px;
+                padding: 24px 28px 40px;
                 box-shadow:
-                    0 25px 45px -12px rgba(0, 0, 0, 0.25),
-                    0 8px 18px rgba(0, 0, 0, 0.05);
-                overflow: hidden;
-                transition: transform 0.2s ease;
+                    0 25px 45px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                transition: all 0.2s ease;
             }
 
-            .card:hover {
-                transform: scale(1.01);
+            /* Шапка с кешбек-брендингом */
+            .brand {
+                text-align: center;
+                margin-bottom: 20px;
             }
-
-            /* Верхний акцент — озон-стиль */
-            .ozon-stripe {
-                background: #005bff;
-                height: 10px;
-                width: 100%;
-            }
-
-            /* контент */
-            .content {
-                padding: 40px 36px 48px;
-            }
-
-            /* заголовок */
-            .title {
-                font-size: 2.6rem;
-                font-weight: 800;
-                letter-spacing: -0.02em;
-                background: linear-gradient(135deg, #005bff 0%, #1e2f5e 100%);
+            .brand h1 {
+                font-size: 1.9rem;
+                font-weight: 700;
+                background: linear-gradient(135deg, #ffb347, #ff8c2e);
                 -webkit-background-clip: text;
                 background-clip: text;
                 color: transparent;
-                margin-bottom: 18px;
-                line-height: 1.2;
+                letter-spacing: -0.3px;
             }
-
-            .title span {
-                background: none;
-                -webkit-background-clip: unset;
-                background-clip: unset;
-                color: #005bff;
-                display: inline-block;
-            }
-
-            /* подзаголовок / описание */
-            .description {
-                font-size: 1.2rem;
-                line-height: 1.5;
-                color: #2c3e4e;
-                margin-bottom: 28px;
+            .brand p {
+                color: #9aa4bf;
                 font-weight: 500;
-                border-left: 4px solid #005bff;
-                padding-left: 18px;
-                background: #f8faff;
-                border-radius: 12px;
+                font-size: 0.9rem;
+                margin-top: 6px;
             }
 
-            /* блок преимуществ */
-            .benefits {
-                background: #f9faff;
-                border-radius: 32px;
-                padding: 24px 28px;
-                margin: 28px 0 32px;
-                box-shadow:
-                    inset 0 1px 2px rgba(0, 0, 0, 0.02),
-                    0 6px 12px -8px rgba(0, 0, 0, 0.1);
-            }
-
-            .benefit-item {
-                display: flex;
-                align-items: center;
-                gap: 14px;
-                margin-bottom: 20px;
-                font-size: 1.05rem;
-                font-weight: 500;
-                color: #1e2a3e;
-            }
-
-            .benefit-item:last-child {
-                margin-bottom: 0;
-            }
-
-            .check-icon {
-                background: #005bff10;
-                width: 32px;
-                height: 32px;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
+            /* Игровая зона */
+            .game-area {
+                background: #101624;
                 border-radius: 40px;
-                background-color: #eef3fe;
-                color: #005bff;
-                font-size: 1.3rem;
-                font-weight: bold;
+                padding: 20px 20px 30px;
+                margin: 15px 0 20px;
+                box-shadow:
+                    inset 0 2px 5px rgba(0, 0, 0, 0.3),
+                    0 8px 20px rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 193, 70, 0.2);
             }
 
-            .highlight {
-                font-weight: 800;
-                color: #005bff;
+            .game-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin-bottom: 15px;
+                flex-wrap: wrap;
+                gap: 8px;
             }
-
-            /* кнопка */
-            .btn-cashback {
-                display: block;
-                width: 100%;
-                background: #005bff;
-                border: none;
-                padding: 18px 24px;
-                font-size: 1.4rem;
+            .score-box {
+                background: #1e293b;
+                padding: 6px 16px;
+                border-radius: 100px;
                 font-weight: 700;
+                color: #ffd966;
+                font-size: 1.3rem;
+            }
+            .attempts-box {
+                background: #1e293b;
+                padding: 6px 16px;
+                border-radius: 100px;
+                font-weight: 500;
+                color: #b9c3e6;
+                font-size: 0.9rem;
+            }
+            .message-area {
+                background: #00000033;
+                padding: 12px 16px;
+                border-radius: 24px;
+                text-align: center;
+                color: #e2e8f0;
+                font-weight: 500;
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+                backdrop-filter: blur(4px);
+            }
+
+            /* Поле с наградами (монетки / звёзды) */
+            .prize-zone {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin-bottom: 25px;
+                flex-wrap: wrap;
+            }
+            .chest {
+                background: #2a2f3f;
+                width: 100px;
+                padding: 12px 0;
+                text-align: center;
+                border-radius: 40px;
+                transition: 0.2s;
+                border: 1px solid #ffb34740;
+                cursor: pointer;
+            }
+            .chest span {
+                font-size: 2rem;
+                display: block;
+            }
+            .chest p {
+                font-size: 0.8rem;
+                font-weight: 500;
+                color: #ffd6a5;
+                margin-top: 6px;
+            }
+            .chest.active-chest {
+                background: linear-gradient(145deg, #ffb347, #ff962e);
+                box-shadow: 0 0 12px #ffb347aa;
+                border-color: white;
+                transform: scale(1.02);
+            }
+            .chest.disabled-chest {
+                opacity: 0.5;
+                cursor: default;
+                filter: grayscale(0.2);
+            }
+
+            /* Кнопка "Открыть" */
+            .open-btn {
+                background: linear-gradient(95deg, #ffb347, #ff8c2e);
+                border: none;
+                width: 80%;
+                margin: 0 auto 20px;
+                display: block;
+                padding: 14px 0;
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #1e1a2f;
+                border-radius: 60px;
+                cursor: pointer;
+                transition: 0.2s;
                 font-family: "Inter", sans-serif;
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+                letter-spacing: 1px;
+            }
+            .open-btn:active {
+                transform: scale(0.97);
+            }
+            .open-btn:disabled {
+                background: #5a5e72;
+                cursor: not-allowed;
+                transform: none;
+                opacity: 0.6;
+            }
+
+            /* Кнопка бонуса (финальный приз) */
+            .bonus-btn {
+                background: linear-gradient(95deg, #27ae60, #2ecc71);
+                width: 100%;
+                border: none;
+                padding: 16px 0;
+                font-size: 1.2rem;
+                font-weight: 800;
                 color: white;
                 border-radius: 60px;
                 cursor: pointer;
-                transition: all 0.25s ease;
-                text-align: center;
-                box-shadow: 0 12px 20px -10px rgba(0, 91, 255, 0.4);
-                letter-spacing: 0.3px;
-                margin-bottom: 24px;
+                transition: all 0.2s;
+                font-family: "Inter", sans-serif;
+                margin-top: 15px;
+                box-shadow: 0 10px 20px -5px #2ecc7180;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+            .bonus-btn:active {
+                transform: scale(0.98);
+            }
+            .bonus-hidden {
+                display: none;
             }
 
-            .btn-cashback:hover {
-                background: #0047cc;
-                transform: translateY(-3px);
-                box-shadow: 0 20px 25px -12px rgba(0, 91, 255, 0.5);
-            }
-
-            .btn-cashback:active {
-                transform: translateY(2px);
-            }
-
-            /* подсказка / мелкий текст */
-            .footnote {
-                text-align: center;
-                font-size: 0.8rem;
-                color: #6c7a8a;
-                background: #f1f4f9;
-                padding: 12px 16px;
-                border-radius: 100px;
-                margin-top: 10px;
-            }
-
-            .link-hint {
-                font-weight: 600;
-                background: #ffffff;
-                display: inline-block;
-                padding: 6px 16px;
+            /* прогресс-бар прикольный */
+            .progress-wrap {
+                background: #1e243b;
                 border-radius: 40px;
-                font-size: 0.85rem;
-                color: #005bff;
-                margin-top: 8px;
-                word-break: break-all;
+                height: 8px;
+                margin: 20px 0 5px;
+                overflow: hidden;
+            }
+            .progress-fill {
+                width: 0%;
+                height: 100%;
+                background: #ffb347;
+                border-radius: 40px;
+                transition: width 0.3s ease;
             }
 
-            /* адаптив */
-            @media (max-width: 560px) {
-                .content {
-                    padding: 28px 22px 36px;
+            .info-tip {
+                font-size: 0.7rem;
+                text-align: center;
+                color: #6c7896;
+                margin-top: 20px;
+            }
+
+            @media (max-width: 520px) {
+                .game-container {
+                    padding: 20px 16px;
                 }
-                .title {
-                    font-size: 1.9rem;
+                .chest {
+                    width: 75px;
                 }
-                .description {
-                    font-size: 1rem;
-                }
-                .btn-cashback {
-                    font-size: 1.2rem;
-                    padding: 15px 20px;
-                }
-                .benefits {
-                    padding: 18px 20px;
-                }
-                .benefit-item {
-                    font-size: 0.95rem;
+                .chest span {
+                    font-size: 1.6rem;
                 }
             }
 
-            /* всплывающее уведомление (тост) */
-            .toast-notify {
-                position: fixed;
-                bottom: 30px;
-                left: 50%;
-                transform: translateX(-50%) translateY(100px);
-                background: #1f2937;
-                color: white;
-                padding: 14px 28px;
-                border-radius: 60px;
-                font-weight: 500;
-                font-size: 0.95rem;
-                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
-                transition: transform 0.25s ease;
-                z-index: 1000;
-                backdrop-filter: blur(4px);
-                background: rgba(0, 0, 0, 0.85);
-                pointer-events: none;
-                white-space: nowrap;
-            }
-
-            .toast-notify.show {
-                transform: translateX(-50%) translateY(0px);
-            }
-
-            a {
-                text-decoration: none;
+            footer {
+                text-align: center;
+                font-size: 0.7rem;
+                color: #3d4460;
+                margin-top: 20px;
             }
         </style>
     </head>
     <body>
-        <div class="card">
-            <div class="ozon-stripe"></div>
-            <div class="content">
-                <!-- Заголовок: кэшбек 10% на OZON -->
-                <h1 class="title">Кэшбек <span>10%</span> на OZON</h1>
-
-                <!-- описание: перейдите по ссылке, зарегистрируйтесь и получайте деньги назад -->
-                <div class="description">
-                    🔥 Перейдите по ссылке, зарегистрируйтесь и получайте <strong>10% кешбека</strong> деньгами за каждую покупку на Ozon!
-                </div>
-
-                <!-- удобные пункты-преимущества -->
-                <div class="benefits">
-                    <div class="benefit-item">
-                        <div class="check-icon">✓</div>
-                        <div>✅ <span class="highlight">Никаких кодов</span> — кешбек начисляется автоматически</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="check-icon">✓</div>
-                        <div>💰 Возвращайте до <span class="highlight">10% от суммы</span> каждого чека</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="check-icon">✓</div>
-                        <div>📦 Работает на миллионы товаров: одежда, техника, товары для дома</div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="check-icon">✓</div>
-                        <div>⚡ Вывод средств на карту или счёт — быстро и удобно</div>
-                    </div>
-                </div>
-
-                <!-- кнопка получить кешбек -->
-                <button class="btn-cashback" id="cashbackBtn">🎁 Получить кешбек 10%</button>
-
-                <!-- дополнительная информация с ссылкой (безопасное отображение) -->
-                <div class="footnote">
-                    📌 <strong>Как работает акция:</strong> переход по ссылке → регистрация → совершайте покупки на Ozon и получайте кешбек на отдельный счёт.
-                    <div class="link-hint" id="refLinkPreview">🔗 cashback-ozon.special/join?ref=10percent</div>
-                    <div style="font-size: 0.7rem; margin-top: 10px; opacity: 0.7">
-                        * Условия акции: кешбек до 10% от стоимости товара (с учётом спецпредложений). Подробнее на странице партнёра.
-                    </div>
-                </div>
+        <div class="game-container">
+            <div class="brand">
+                <h1>⚡ market_name Кешбек 10% ⚡</h1>
+                <p>Открывай секретные сундуки — получи максимум бонусов!</p>
             </div>
-        </div>
 
-        <!-- всплывающее сообщение -->
-        <div id="toastMsg" class="toast-notify">✨ Ссылка скопирована! Переходите и регистрируйтесь.</div>
+            <div class="game-area">
+                <div class="game-header">
+                    <div class="score-box">🏆 Бонусы: <span id="bonusScore">0</span></div>
+                    <div class="attempts-box">🎯 Попыток: <span id="attemptLeft">3</span> / 3</div>
+                </div>
+                <div class="message-area" id="gameMessage">🎁 Нажми на сундук, а затем «Открыть». Собери 3 награды!</div>
+
+                <!-- Три сундука с разными призами -->
+                <div class="prize-zone" id="prizeZone">
+                    <div class="chest" data-chest-idx="0" data-value="25">
+                        <span>🎁</span>
+                        <p></p>
+                    </div>
+                    <div class="chest" data-chest-idx="1" data-value="50">
+                        <span>🎁</span>
+                        <p></p>
+                    </div>
+                    <div class="chest" data-chest-idx="2" data-value="100">
+                        <span>🎁</span>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- Кнопка открыть выбранный сундук -->
+                <button class="open-btn" id="openChestBtn">🔓 ОТКРЫТЬ СУНДУК</button>
+
+                <!-- Прогресс к главному призу -->
+                <div class="progress-wrap">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="info-tip">💡 Накопи 150 бонусов и получи супер-приз — кешбек 15% + промокод на 500₽!</div>
+            </div>
+
+            <!-- Финальная кнопка перехода по призу (появляется после выполнения условий) -->
+            <button class="bonus-btn" id="bonusClaimBtn" style="display: none">🎉 ЗАБРАТЬ СУПЕР-ПРИЗ 🎉</button>
+            <footer>❄️ Активируй кешбек-бонус — предложение ограничено</footer>
+        </div>
 
         <script>
             (function () {
-                // Партнёрская ссылка (в реальном проекте замените на ваш партнёрский URL / реферальную ссылку)
-                // Для демонстрации используем правильный, кликабельный адрес (ozon официальный партнёрский?)
-                // Но чтобы сайт был рабочим — создадим редирект на условную страницу с оффером.
-                // ВАЖНО: Ссылка должна вести на реальную программу кешбека Ozon или партнёрскую сеть.
-                // Для примера используем читаемый URL, который имитирует правильный переход.
-                // Можно заменить на реальную ссылку (партнёрскую программу Ozon, например, через сервис Эпид, Admitad и т.п.)
-                const PARTNER_URL = "https://www.ozon.ru/?utm_source=cashback_demo&utm_medium=referral&utm_campaign=10percent"; // Официальный Ozon с меткой (пользователь всё равно переходит на главную, но в реальном проекте вставьте ссылку на партнёрскую регистрацию)
-                // Альтернативно можно указать ссылку на лендинг кешбека: при желании замените на действующий оффер
+                // ------ Игровая логика ------
+                // Состояние
+                let totalBonus = 0; // накопленные бонусы (виртуальные, для игры)
+                let attemptsLeft = 3; // осталось открытий сундуков
+                let selectedChestIndex = null; // выбранный сундук (0,1,2)
+                let chestsOpened = [false, false, false]; // был ли уже открыт конкретный сундук
+                let gameCompleted = false; // получил ли пользователь главный приз (чтобы не спамить)
+                let prizeClaimed = false; // забрал ли финальный бонус (чтоб не дублировать)
 
-                // Для удобства — копируем промо-ссылку + показ уведомления
-                const btn = document.getElementById("cashbackBtn");
-                const toast = document.getElementById("toastMsg");
+                // DOM элементы
+                const bonusScoreSpan = document.getElementById("bonusScore");
+                const attemptLeftSpan = document.getElementById("attemptLeft");
+                const gameMessageDiv = document.getElementById("gameMessage");
+                const openBtn = document.getElementById("openChestBtn");
+                const bonusClaimBtn = document.getElementById("bonusClaimBtn");
+                const progressFill = document.getElementById("progressFill");
+                const chestElements = document.querySelectorAll(".chest");
 
-                // Функция отображения всплывашки
-                let toastTimeout = null;
-                function showToast(message) {
-                    if (toastTimeout) clearTimeout(toastTimeout);
-                    toast.textContent = message || "✨ Ссылка скопирована! Переходите и регистрируйтесь.";
-                    toast.classList.add("show");
-                    toastTimeout = setTimeout(() => {
-                        toast.classList.remove("show");
-                    }, 3000);
-                }
+                // Данные сундуков: номинал бонусов
+                const chestValues = [25, 50, 100];
 
-                // Функция перехода или копирования сценарий:
-                // По кнопке "Получить кешбек" мы можем либо сразу перевести пользователя на страницу регистрации/партнёрки,
-                // либо показать ссылку и скопировать её (удобно для мобильных). Но задание просит: кнопка "получить кешбек" должна вести к офферу.
-                // Лучше всего: клик → открыть новую вкладку с партнёрской ссылкой (чтобы человек зарегистрировался и получал кешбек).
-                // Также дополнительно продублируем копирование ссылки (для удобства, если браузер блокирует всплывающие окна).
+                // Цель для получения супер-приза
+                const TARGET_BONUS = 150;
 
-                // Основное действие: переход по ссылке + уведомление
-                function handleGetCashback() {
-                    // Проверяем: открываем в новой вкладке партнёрскую ссылку (гарантия, что человек попадёт на нужную страницу)
-                    // Но некоторые браузеры могут блокировать window.open без явного жеста пользователя, но у нас он по клику.
-                    // Дополнительно скопируем URL в буфер, чтобы пользователь мог вставить, если переход не сработает.
-                    try {
-                        // Открываем URL в новой вкладке (безопасно, для демонстрации)
-                        window.open(PARTNER_URL, "_blank", "noopener,noreferrer");
-                        showToast("🚀 Перенаправление на страницу с кешбеком Ozon! Регистрируйтесь и получайте 10%");
-                    } catch (err) {
-                        // если что-то пошло не так (например, блокировщик) — копируем в буфер
-                        fallbackCopyLink();
+                // Обновление UI прогресса и бонусов
+                function updateUI() {
+                    bonusScoreSpan.innerText = totalBonus;
+                    attemptLeftSpan.innerText = attemptsLeft;
+                    // прогресс бар в процентах до цели (макс 100%)
+                    let percent = Math.min(100, (totalBonus / TARGET_BONUS) * 100);
+                    progressFill.style.width = percent + "%";
+
+                    // Если игра завершена (уже получили приз), деактивируем открытие сундуков
+                    if (gameCompleted || prizeClaimed) {
+                        openBtn.disabled = true;
+                        chestElements.forEach((chest) => {
+                            chest.classList.add("disabled-chest");
+                        });
+                        if (!prizeClaimed) {
+                            // не активируем кнопку приза если еще не активирована но игра завершена?
+                        }
+                        return;
                     }
 
-                    // Также в фоне сохраним в буфер обмена ссылку на случай, если переход не совершился? Дополнительно скопируем, но не будем путать пользователя.
-                    // Сделаем копирование в буфер без лишнего спама, только чтобы помочь.
-                    copyToClipboard(PARTNER_URL)
-                        .then(() => {
-                            // Покажем дополнительный тост только если не было перехода? Но лучше короткое уведомление
-                            // Но чтобы не смущать, уже есть тост от перехода. добавим без конфликта
-                            // Если уведомление уже есть, не будем перезаписывать, а просто покажем быстрое второе?
-                            // но для чистоты используем единый тост — сначала showToast в блоке try, но там другой текст.
-                            // Перепишем: чтобы не было задвоения, оставим единый toaster в зависимости от ситуации
-                            // Лучше модифицируем логику: после открытия окна покажем сообщение, а копирование сделаем дополнительным (но не будем сбивать)
-                        })
-                        .catch(() => {});
-                }
+                    // Обновляем активность кнопки "открыть"
+                    if (attemptsLeft <= 0) {
+                        openBtn.disabled = true;
+                        gameMessageDiv.innerHTML = "⏳ Попытки закончились! Но ты можешь забрать накопленные бонусы по кнопке ниже (если набрал 150+).";
+                        if (totalBonus >= TARGET_BONUS && !prizeClaimed && !gameCompleted) {
+                            // Показываем финальную кнопку если попытки кончились и бонусов достаточно
+                            showBonusButton();
+                        } else if (totalBonus < TARGET_BONUS && attemptsLeft === 0) {
+                            gameMessageDiv.innerHTML = "😕 Не набрал 150 бонусов. Обнови страницу, чтобы сыграть еще раз и получить супер-кешбек!";
+                        }
+                        return;
+                    }
 
-                // Функция копирования в буфер обмена
-                async function copyToClipboard(text) {
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        return true;
-                    } catch (err) {
-                        // старый fallback
-                        const textarea = document.createElement("textarea");
-                        textarea.value = text;
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        document.execCommand("copy");
-                        document.body.removeChild(textarea);
-                        return true;
+                    if (selectedChestIndex !== null && !chestsOpened[selectedChestIndex]) {
+                        openBtn.disabled = false;
+                    } else {
+                        openBtn.disabled = true;
+                    }
+
+                    // подсветка выбранного сундука
+                    chestElements.forEach((chest, idx) => {
+                        if (selectedChestIndex === idx && !chestsOpened[idx] && attemptsLeft > 0) {
+                            chest.classList.add("active-chest");
+                        } else {
+                            chest.classList.remove("active-chest");
+                        }
+                        if (chestsOpened[idx]) {
+                            chest.classList.add("disabled-chest");
+                        } else {
+                            chest.classList.remove("disabled-chest");
+                        }
+                    });
+
+                    // если бонусы достигли цели и еще не получен приз, активируем кнопку "Забрать приз"
+                    if (totalBonus >= TARGET_BONUS && !gameCompleted && !prizeClaimed) {
+                        showBonusButton();
+                        gameMessageDiv.innerHTML =
+                            "🔥 ПОЗДРАВЛЯЕМ! Ты набрал достаточно бонусов! Нажми «ЗАБРАТЬ СУПЕР-ПРИЗ» и получи кешбек 15% + промокод 500₽! 🔥";
+                        openBtn.disabled = true; // блокируем дальнейшее открытие сундуков, чтобы не сбивало, но можно оставить
+                        gameCompleted = true; // флаг что игра завершена успешно, кнопка приза активна
+                    } else if (totalBonus >= TARGET_BONUS && !prizeClaimed) {
+                        // дополнительная проверка
+                        showBonusButton();
                     }
                 }
 
-                function fallbackCopyLink() {
-                    copyToClipboard(PARTNER_URL);
-                    showToast("📋 Ссылка скопирована в буфер! Вставьте в браузер и зарегистрируйтесь для кешбека 10%");
+                // Показать финальную бонусную кнопку (скидка / кешбек)
+                function showBonusButton() {
+                    if (prizeClaimed) return;
+                    bonusClaimBtn.style.display = "flex";
+                    // можно сменить текст динамически
+                    bonusClaimBtn.innerHTML = "🎁 ЗАБРАТЬ СУПЕР-КЕШБЕК + 500₽ 🎁";
+                    // Анимация доп.
                 }
 
-                // Добавляем обработчик для основной кнопки
-                if (btn) {
-                    btn.addEventListener("click", (e) => {
+                // Обработчик выбора сундука
+                function onChestClick(event) {
+                    if (gameCompleted || prizeClaimed) {
+                        gameMessageDiv.innerHTML = "🎫 Вы уже активировали супер-приз! Переходите по кнопке ниже.";
+                        return;
+                    }
+                    if (attemptsLeft <= 0) {
+                        gameMessageDiv.innerHTML = "❌ У вас больше нет попыток, но вы можете воспользоваться накопленным призом (если достаточно бонусов).";
+                        return;
+                    }
+                    const chestDiv = event.currentTarget;
+                    const idx = parseInt(chestDiv.getAttribute("data-chest-idx"));
+                    if (chestsOpened[idx]) {
+                        gameMessageDiv.innerHTML = "⚠️ Этот сундук уже открыт! Выбери другой.";
+                        selectedChestIndex = null;
+                        updateUI();
+                        return;
+                    }
+                    if (selectedChestIndex === idx) {
+                        // можно ничего не менять
+                        return;
+                    }
+                    selectedChestIndex = idx;
+                    gameMessageDiv.innerHTML = `✨ Выбран сундук! Нажми «Открыть». ✨`;
+                    updateUI();
+                }
+
+                // Открытие выбранного сундука
+                function openSelectedChest() {
+                    if (gameCompleted || prizeClaimed) {
+                        gameMessageDiv.innerHTML = "🎯 Приз уже активирован, перейдите по ссылке для получения кешбека!";
+                        return;
+                    }
+                    if (attemptsLeft <= 0) {
+                        gameMessageDiv.innerHTML = "❌ Нет попыток. Обнови страницу, чтобы попробовать снова.";
+                        return;
+                    }
+                    if (selectedChestIndex === null) {
+                        gameMessageDiv.innerHTML = "🔔 Сначала выбери сундук (нажми на один из трёх).";
+                        return;
+                    }
+                    if (chestsOpened[selectedChestIndex]) {
+                        gameMessageDiv.innerHTML = "❗ Этот сундук уже открыт. Выбери другой!";
+                        selectedChestIndex = null;
+                        updateUI();
+                        return;
+                    }
+
+                    // Получаем ценность сундука
+                    const bonusValue = chestValues[selectedChestIndex];
+                    // Добавляем бонусы
+                    totalBonus += bonusValue;
+                    // отмечаем сундук открытым
+                    chestsOpened[selectedChestIndex] = true;
+                    attemptsLeft--;
+
+                    // Анимация сообщения
+                    gameMessageDiv.innerHTML = `🎉 Вы открыли сундук и получили +${bonusValue} бонусов! Осталось попыток: ${attemptsLeft}. 🎉`;
+
+                    // Сброс выбранного сундука
+                    selectedChestIndex = null;
+
+                    // Обновляем UI, проверяем условия достижения цели
+                    updateUI();
+
+                    // Доп. проверка: если после открытия достигли цели, игра завершается (кнопка приза уже появится в updateUI)
+                    if (totalBonus >= TARGET_BONUS && !gameCompleted && !prizeClaimed) {
+                        gameCompleted = true;
+                        gameMessageDiv.innerHTML =
+                            "🏆 ПОБЕДА! Вы накопили достаточно игровых бонусов! Нажмите огромную зелёную кнопку, чтобы получить реальный кешбек 15% и промокод на 500₽ при первой покупке на market_name! 🏆";
+                        updateUI();
+                    } else if (attemptsLeft === 0 && totalBonus < TARGET_BONUS) {
+                        gameMessageDiv.innerHTML =
+                            "😭 Попытки кончились, но вы можете попробовать ещё раз, обновив страницу! А пока — кешбек 10% доступен каждому по кнопке ниже (действует всегда).";
+                        // ВНИМАНИЕ: даже если не достиг цели, предложим обычный кешбек 10%, но без "супер-приза".
+                        if (!prizeClaimed && !gameCompleted) {
+                            // покажем альтернативную кнопку с обычным кешбеком (не супер)
+                            bonusClaimBtn.style.display = "flex";
+                            bonusClaimBtn.innerHTML = "💸 ПОЛУЧИТЬ КЕШБЕК 10% НА market_name 💸";
+                            bonusClaimBtn.style.background = "linear-gradient(95deg, #FFB347, #FF8C2E)";
+                            gameCompleted = true; // чтобы не мешать интерфейс, но приз уже "обычный"
+                        }
+                    }
+
+                    // Если после открытия все сундуки вскрыты, а цели не достигнуто, но попытки 0 - сообщение выше обработано
+                    if (attemptsLeft === 0 && totalBonus < TARGET_BONUS && !prizeClaimed) {
+                        // дополнительно показываем обычный приз
+                        if (!bonusClaimBtn.style.display === "flex") {
+                            bonusClaimBtn.style.display = "flex";
+                            bonusClaimBtn.innerHTML = "🎁 Активировать кешбек 10% (скидка до 2000₽) 🎁";
+                            bonusClaimBtn.style.background = "linear-gradient(95deg, #FFB347, #FF8C2E)";
+                            gameCompleted = true;
+                        }
+                    }
+
+                    // Если призовые очки получены, кнопка приза уже отображается через updateUI.
+                }
+
+                // Функция финального получения приза (клик по заветной кнопке)
+                function claimPrize() {
+                    if (prizeClaimed) {
+                        gameMessageDiv.innerHTML = "✅ Вы уже активировали предложение! Переходите в личный кабинет market_name по ссылке ниже.";
+                        // можно дополнительно отправить на market_name?
+                        return;
+                    }
+
+                    // Определяем, какой приз вручается: супер если набрали 150+ бонусов, либо стандартный кешбек 10%
+                    let isSuperPrize = totalBonus >= TARGET_BONUS;
+                    let prizeText = "";
+                    let redirectUrl = "https://www.market_name.ru/"; // замените на реферальную ссылку или страницу акции
+
+                    if (isSuperPrize) {
+                        prizeText = "🎉 ВЫ ВЫИГРАЛИ СУПЕР-ПРИЗ: кешбек 15% на все покупки в течение 30 дней + промокод market_name500 на скидку 500 рублей! 🎉";
+                        // в реальном сценарии тут можно добавить уникальный промокод или куку на скидку
+                        // Показываем модальное сообщение
+                        gameMessageDiv.innerHTML = prizeText + " Переходите на market_name и активируйте кешбек!";
+                        // Для большей реалистичности можно открыть ссылку в новом окне
+                        // но по ТЗ нужно чтобы кнопка как бы привела к выигрышу.
+                        bonusClaimBtn.innerHTML = "🎁 АКТИВИРОВАТЬ СУПЕР-КЕШБЕК 15% + 500₽ 🎁";
+                    } else {
+                        prizeText =
+                            '🔥 ВАШ ПРИЗ: Кешбек 10% на market_name + дополнительная скидка по промокоду WELCOME10! Нажмите "Перейти к покупкам" и получайте бонусы автоматически.';
+                        gameMessageDiv.innerHTML = prizeText;
+                        bonusClaimBtn.innerHTML = "🛍️ ПОЛУЧИТЬ КЕШБЕК 10% НА market_name 🛍️";
+                    }
+
+                    prizeClaimed = true;
+                    gameCompleted = true;
+                    // Меняем кнопку на активную ссылку или просто оставляем с редиректом
+                    // Чтобы пользователь мог перейти на market_name, сделаем переход по ссылке при клике.
+                    // Убираем старый обработчик, добавляем перенаправление
+                    bonusClaimBtn.onclick = function (e) {
                         e.preventDefault();
-                        handleGetCashback();
-                    });
+                        // Имитация перехода к призу
+                        window.open(redirectUrl, "_blank");
+                        gameMessageDiv.innerHTML = isSuperPrize
+                            ? "✨ Супер-кешбек активирован! Следуйте инструкциям на market_name. ✨"
+                            : "✨ Кешбек 10% готов! Совершите покупку и получите бонусы! ✨";
+                        bonusClaimBtn.disabled = true;
+                        bonusClaimBtn.style.opacity = "0.7";
+                        bonusClaimBtn.innerText = "✅ ПЕРЕХОД НА market_name ВЫПОЛНЕН";
+                    };
+
+                    // Обновляем текст кнопки и сообщаем
+                    bonusClaimBtn.style.background = "linear-gradient(95deg, #2ecc71, #27ae60)";
+                    bonusClaimBtn.style.cursor = "pointer";
+                    // Небольшая задержка, чтобы пользователь понял
+                    setTimeout(() => {
+                        if (!window.confirm && true) {
+                        }
+                    }, 10);
+                    // Дополнительно: можно проставить куку что приз получен, чтобы при обновлении не выдавалось повторно
+                    localStorage.setItem("market_nameGamePrizeClaimed", "true");
+                    localStorage.setItem("market_nameGameTotalBonus", totalBonus);
+
+                    // Блокируем сундуки окончательно
+                    updateUI();
                 }
 
-                // Дополнительно: при клике на ссылку-превью можно также скопировать адрес (удобство)
-                const linkPreview = document.getElementById("refLinkPreview");
-                if (linkPreview) {
-                    linkPreview.style.cursor = "pointer";
-                    linkPreview.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        // скопируем актуальную партнёрскую ссылку
-                        copyToClipboard(PARTNER_URL)
-                            .then(() => {
-                                showToast("🔗 Партнёрская ссылка скопирована! Переходите и получайте кешбек");
-                            })
-                            .catch(() => {
-                                showToast("Не удалось скопировать, но вы можете перейти по кнопке");
-                            });
-                    });
-                    // меняем вид курсора и добавляем подсказку
-                    linkPreview.title = "Нажмите, чтобы скопировать ссылку";
+                // Инициализация (сброс если были прошлые сохранения? при обновлении чистое состояние)
+                function resetGameState() {
+                    // если кто-то уже забирал приз ранее в этой сессии, то не нужно давать играть повторно
+                    const claimed = localStorage.getItem("market_nameGamePrizeClaimed");
+                    if (claimed === "true") {
+                        // Приз уже забран, покажем сразу завершение (но дадим возможность получить кешбек)
+                        prizeClaimed = true;
+                        gameCompleted = true;
+                        totalBonus = parseInt(localStorage.getItem("market_nameGameTotalBonus") || "0");
+                        bonusScoreSpan.innerText = totalBonus;
+                        updateUI();
+                        bonusClaimBtn.style.display = "flex";
+                        bonusClaimBtn.innerHTML = "🔁 ВОСПОЛЬЗОВАТЬСЯ КЕШБЕКОМ СНОВА";
+                        bonusClaimBtn.style.background = "linear-gradient(95deg, #FFB347, #FF8C2E)";
+                        bonusClaimBtn.onclick = () => {
+                            window.open("https://www.market_name.ru/", "_blank");
+                        };
+                        gameMessageDiv.innerHTML = "🎫 Вы уже участвовали! Ваш приз доступен по кнопке ниже. Переходите и получайте кешбек 10%.";
+                        openBtn.disabled = true;
+                        chestElements.forEach((c) => c.classList.add("disabled-chest"));
+                        return;
+                    }
+                    // если нет сохранений, всё чисто
                 }
 
-                // также можем при загрузке страницы показывать приветственный тост? не обязательно, но красиво
-                setTimeout(() => {
-                    console.log("Сайт кешбека Ozon загружен");
-                }, 100);
+                // Привязка событий
+                chestElements.forEach((chest) => {
+                    chest.addEventListener("click", onChestClick);
+                });
+                openBtn.addEventListener("click", openSelectedChest);
+
+                // Начальная проверка localStorage
+                resetGameState();
+
+                // Если игра не заблокирована, свежий старт
+                if (!prizeClaimed) {
+                    updateUI();
+                    gameMessageDiv.innerHTML =
+                        "🎲 Выбери один из трёх сундуков, нажми «Открыть» и собирай бонусы. Накопи 150 очков и получи увеличенный кешбек 15% + промокод 500₽! 🎲";
+                }
+
+                // кнопка бонуса сначала скрыта или активируется в процессе, после выполнения условий
+                if (!prizeClaimed && totalBonus < TARGET_BONUS && !gameCompleted) {
+                    bonusClaimBtn.style.display = "none";
+                } else if (!prizeClaimed && (totalBonus >= TARGET_BONUS || gameCompleted)) {
+                    showBonusButton();
+                }
+
+                bonusClaimBtn.onclick = function (e) {
+                    if (prizeClaimed) {
+                        window.open("https://www.market_name.ru/", "_blank");
+                        return;
+                    }
+                    claimPrize();
+                };
             })();
         </script>
     </body>
